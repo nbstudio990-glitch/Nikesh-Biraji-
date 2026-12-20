@@ -1,0 +1,57 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Modern Lavender, Royal Purple & Magenta Marketplace Palette (NB Shop)
+val BazaarRoyalPurple = Color(0xFF6B3BA7)
+val BazaarDeepPurple = Color(0xFF562991)
+val BazaarOnPurple = Color(0xFFFFFFFF)
+val BazaarLavenderContainer = Color(0xFFF0E6FF)
+val BazaarOnLavenderContainer = Color(0xFF2D1252)
+
+val BazaarMagenta = Color(0xFFC81682)
+val BazaarOnMagenta = Color(0xFFFFFFFF)
+val BazaarPinkContainer = Color(0xFFFCE3F2)
+val BazaarOnPinkContainer = Color(0xFF5A063A)
+
+val BazaarRatingGreen = Color(0xFF16803C)
+val BazaarOnRatingGreen = Color(0xFFFFFFFF)
+val BazaarUpiMintBg = Color(0xFFE3F6EA)
+val BazaarOnUpiMint = Color(0xFF156934)
+val BazaarGoldStar = Color(0xFFF2A900)
+
+val BazaarLavenderBg = Color(0xFFF5F2FA)
+val BazaarLavenderTop = Color(0xFFEFE3FF)
+val BazaarCardWhite = Color(0xFFFFFFFF)
+val BazaarSurfaceVariant = Color(0xFFF2EDF9)
+val BazaarSurfaceHigh = Color(0xFFE8DFF5)
+val BazaarPlumInk = Color(0xFF1F1633)
+val BazaarMutedPlum = Color(0xFF685D7A)
+val BazaarLavenderOutline = Color(0xFFCDBCE6)
+val BazaarOutlineVariant = Color(0xFFE6DCF3)
+val BazaarError = Color(0xFFBA1A1A)
+val BazaarErrorContainer = Color(0xFFFFDAD6)
+
+// Banner Accent Colors
+val BazaarTruckYellow = Color(0xFFFFC928)
+val BazaarTruckCab = Color(0xFFFFA000)
+val BazaarSkylineSoft = Color(0xFFD6BFFF)
+
+// Dark Theme Tokens (Accessible Deep Violet Surface)
+val BazaarDarkBg = Color(0xFF14101C)
+val BazaarDarkSurface = Color(0xFF1D1727)
+val BazaarDarkSurfaceVariant = Color(0xFF2A2138)
+val BazaarDarkSurfaceHigh = Color(0xFF352B46)
+val BazaarDarkPurple = Color(0xFFC8A6FF)
+val BazaarDarkOnPurple = Color(0xFF37126A)
+val BazaarDarkPurpleContainer = Color(0xFF4F2487)
+val BazaarDarkOnPurpleContainer = Color(0xFFF0E6FF)
+val BazaarDarkMagenta = Color(0xFFFF7BC4)
+val BazaarDarkPinkContainer = Color(0xFF6E0E47)
+val BazaarDarkOnPinkContainer = Color(0xFFFFD8EC)
+val BazaarDarkGreen = Color(0xFF6AD991)
+val BazaarDarkGreenContainer = Color(0xFF0F4D26)
+val BazaarDarkOnGreenContainer = Color(0xFFC8F7D6)
+val BazaarDarkText = Color(0xFFF2ECF8)
+val BazaarDarkMuted = Color(0xFFC1B5D4)
+val BazaarDarkOutline = Color(0xFF4B3E60)

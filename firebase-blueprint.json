@@ -1,0 +1,307 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account with role and admin-controlled seller approval status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Display name of the user." },
+        "email": { "type": "string", "description": "Verified email address (PII, owner/admin readable only)." },
+        "photoUrl": { "type": "string", "description": "Optional Google avatar URL." },
+        "sellerPhotoUrl": { "type": "string", "description": "Custom seller profile or store photo URL/data URI." },
+        "role": { "type": "string", "enum": ["USER", "SELLER", "ADMIN"], "description": "User role controlled by Admin." },
+        "sellerStatus": { "type": "string", "enum": ["NONE", "PENDING", "APPROVED", "REJECTED"], "description": "Seller access approval state." },
+        "deliveryStatus": { "type": "string", "enum": ["NONE", "PENDING", "APPROVED", "REJECTED"], "description": "Delivery partner approval state." },
+        "deliveryVehicle": { "type": "string", "description": "Delivery partner vehicle info e.g. Bike / Scooter number." },
+        "deliveryPhone": { "type": "string", "description": "Delivery partner contact phone." },
+        "storeName": { "type": "string", "description": "Optional store name for seller applicants/sellers." },
+        "sellerNote": { "type": "string", "description": "Optional application note or store bio from seller." },
+        "primaryPhone": { "type": "string", "description": "Customer primary mobile number (PII, owner/admin readable only)." },
+        "primaryPhoneVerified": { "type": "boolean", "description": "Whether primary mobile number has been verified." },
+        "secondaryPhone": { "type": "string", "description": "Customer alternate/second mobile number (PII)." },
+        "addressLine": { "type": "string", "description": "House/Flat/Building & Street delivery address." },
+        "addressLandmark": { "type": "string", "description": "Nearby landmark for delivery." },
+        "addressCity": { "type": "string", "description": "Delivery city or town." },
+        "addressState": { "type": "string", "description": "Delivery state." },
+        "addressPincode": { "type": "string", "description": "Postal PIN code." },
+        "latitude": { "type": "number", "description": "Pinned delivery latitude coordinate." },
+        "longitude": { "type": "number", "description": "Pinned delivery longitude coordinate." },
+        "locationLabel": { "type": "string", "description": "Selected map place name or locality." },
+        "countryCode": { "type": "string", "description": "ISO 3166-1 alpha-2/3 country code detected from device/SIM/locale." },
+        "countryName": { "type": "string", "description": "English display name of the user's detected country." },
+        "customerProfileCompleted": { "type": "boolean", "description": "Whether post-login customer address & mobile setup is complete." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of profile creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": ["userId", "displayName", "email", "role", "sellerStatus", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Admin role marker document keyed by admin UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Admin UID." },
+        "email": { "type": "string", "description": "Admin email." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace product listed by an Admin-approved Seller or Admin.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "description": "UID of the seller who owns this product." },
+        "sellerName": { "type": "string", "description": "Store or seller display name." },
+        "sellerPhotoUrl": { "type": "string", "description": "Optional seller store/profile photo." },
+        "title": { "type": "string", "description": "Product title." },
+        "brand": { "type": "string", "description": "Optional product brand or maker." },
+        "unitOrSize": { "type": "string", "description": "Optional size, weight, pack, or variant." },
+        "condition": { "type": "string", "description": "Optional condition e.g. New, Handmade, Organic, Refurbished." },
+        "highlights": { "type": "string", "description": "Optional bullet highlights or key specs." },
+        "deliveryInfo": { "type": "string", "description": "Optional dispatch or delivery details." },
+        "description": { "type": "string", "description": "Detailed product description." },
+        "category": { "type": "string", "enum": ["Electronics", "Fashion", "Home", "Beauty", "Sports", "Groceries", "Books", "Other"], "description": "Product category." },
+        "price": { "type": "number", "description": "Current selling price." },
+        "originalPrice": { "type": "number", "description": "Optional original MRP for discount display." },
+        "stock": { "type": "integer", "description": "Available stock count." },
+        "imageKey": { "type": "string", "enum": ["hero", "electronics", "fashion", "home", "url"], "description": "Bundled drawable key or custom photo indicator." },
+        "imageUrl": { "type": "string", "description": "Optional primary custom image URL or compact data URI." },
+        "galleryImages": { "type": "array", "description": "Optional list of multi-angle product photos (Front, Back, Left, Right)." },
+        "active": { "type": "boolean", "description": "Whether product is visible on the public storefront." },
+        "rating": { "type": "number", "description": "Product rating from 0.0 to 5.0." },
+        "reviewCount": { "type": "integer", "description": "Number of ratings/reviews." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["sellerId", "sellerName", "title", "description", "category", "price", "stock", "imageKey", "active", "rating", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart item scoped to a buyer's user subcollection.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "Referenced product document ID." },
+        "sellerId": { "type": "string", "description": "Product seller UID." },
+        "sellerName": { "type": "string", "description": "Product store name." },
+        "title": { "type": "string", "description": "Product title snapshot." },
+        "price": { "type": "number", "description": "Unit price snapshot." },
+        "imageKey": { "type": "string", "description": "Image key snapshot." },
+        "imageUrl": { "type": "string", "description": "Optional external image URL snapshot." },
+        "quantity": { "type": "integer", "description": "Quantity in cart (1..99)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["productId", "sellerId", "sellerName", "title", "price", "imageKey", "quantity", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Marketplace order placed by a buyer for a specific seller.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "description": "Buyer UID." },
+        "buyerName": { "type": "string", "description": "Recipient name." },
+        "buyerPhone": { "type": "string", "description": "Primary delivery contact phone." },
+        "buyerSecondaryPhone": { "type": "string", "description": "Optional alternate delivery contact phone." },
+        "shippingAddress": { "type": "string", "description": "Full delivery address." },
+        "latitude": { "type": "number", "description": "Optional pinned delivery latitude coordinate." },
+        "longitude": { "type": "number", "description": "Optional pinned delivery longitude coordinate." },
+        "sellerId": { "type": "string", "description": "Seller UID fulfilling this order." },
+        "sellerName": { "type": "string", "description": "Seller store name." },
+        "items": { "type": "array", "description": "Bounded list of ordered line items (1..50)." },
+        "totalAmount": { "type": "number", "description": "Total order amount." },
+        "status": { "type": "string", "enum": ["PLACED", "CONFIRMED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED", "RETURN_REQUESTED", "RETURN_APPROVED", "RETURNED", "RETURN_REJECTED"], "description": "Fulfillment and return lifecycle status." },
+        "billNumber": { "type": "string", "description": "Automatically generated invoice/bill number e.g. INV-NB-482910." },
+        "subtotalAmount": { "type": "number", "description": "Taxable subtotal before GST." },
+        "gstAmount": { "type": "number", "description": "Calculated GST portion included in total." },
+        "paymentMethod": { "type": "string", "enum": ["COD", "ONLINE"], "description": "Customer chosen payment method." },
+        "paymentStatus": { "type": "string", "enum": ["COD_PENDING", "COD_COLLECTED", "ONLINE_PENDING_VERIFY", "PAID", "REFUNDED"], "description": "Current payment collection or verification state." },
+        "paymentReference": { "type": "string", "description": "UPI Transaction ID or UTR submitted by customer for online payments." },
+        "codFeeAmount": { "type": "number", "description": "Cash on Delivery handling fee configured by Admin." },
+        "prepaidDiscountAmount": { "type": "number", "description": "Prepaid discount granted for online payment." },
+        "labelPrinted": { "type": "boolean", "description": "Whether shipping box sticker label has been printed/packed." },
+        "deliveryQrCode": { "type": "string", "description": "Unique QR verification code shown to buyer and scanned by delivery boy upon handover." },
+        "deliveryBoyId": { "type": "string", "description": "Assigned delivery partner UID." },
+        "deliveryBoyName": { "type": "string", "description": "Assigned delivery partner display name." },
+        "deliveryBoyPhone": { "type": "string", "description": "Assigned delivery partner phone number." },
+        "deliveredAt": { "type": "string", "format": "date-time", "description": "Server timestamp of QR-verified delivery completion." },
+        "cancelReason": { "type": "string", "description": "Mandatory reason entered when cancelling before shipment." },
+        "cancelledBy": { "type": "string", "description": "Role/label of who cancelled the order (e.g. BUYER, SELLER, ADMIN)." },
+        "cancelledAt": { "type": "string", "format": "date-time", "description": "Server timestamp of cancellation." },
+        "returnReason": { "type": "string", "description": "Customer reason for product return or replacement request." },
+        "returnType": { "type": "string", "enum": ["Refund", "Replacement"], "description": "Customer return resolution choice." },
+        "returnRequestedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when return was requested." },
+        "adminNote": { "type": "string", "description": "Optional note from Admin or Seller regarding return decision." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["buyerId", "buyerName", "buyerPhone", "shippingAddress", "sellerId", "sellerName", "items", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "OrderBill": {
+      "title": "OrderBill",
+      "description": "Automatically generated retail tax invoice and printable parcel box shipping label synced to Admin and Seller.",
+      "type": "object",
+      "properties": {
+        "billNumber": { "type": "string", "description": "Unique generated invoice number e.g. INV-BZR-482910." },
+        "orderId": { "type": "string", "description": "Matching Order document ID." },
+        "buyerId": { "type": "string", "description": "Buyer UID." },
+        "buyerName": { "type": "string", "description": "Recipient full name." },
+        "buyerPhone": { "type": "string", "description": "Primary buyer mobile number." },
+        "buyerSecondaryPhone": { "type": "string", "description": "Alternate buyer mobile number." },
+        "shippingAddress": { "type": "string", "description": "Full parcel delivery address." },
+        "latitude": { "type": "number", "description": "Optional delivery latitude." },
+        "longitude": { "type": "number", "description": "Optional delivery longitude." },
+        "sellerId": { "type": "string", "description": "Seller UID fulfilling this bill." },
+        "sellerName": { "type": "string", "description": "Seller store name." },
+        "items": { "type": "array", "description": "Billed line items (1..50)." },
+        "taxableAmount": { "type": "number", "description": "Pre-GST taxable subtotal." },
+        "gstAmount": { "type": "number", "description": "GST tax breakdown amount." },
+        "shippingFee": { "type": "number", "description": "Shipping charge (0 for free shipping)." },
+        "totalAmount": { "type": "number", "description": "Grand total payable/paid." },
+        "paymentMethod": { "type": "string", "enum": ["COD", "ONLINE"], "description": "Order payment method." },
+        "paymentStatus": { "type": "string", "enum": ["COD_PENDING", "COD_COLLECTED", "ONLINE_PENDING_VERIFY", "PAID", "REFUNDED"], "description": "Payment verification/collection status." },
+        "paymentReference": { "type": "string", "description": "UPI/UTR transaction reference." },
+        "codFeeAmount": { "type": "number", "description": "COD handling fee." },
+        "prepaidDiscountAmount": { "type": "number", "description": "Online prepaid discount." },
+        "deliveryQrCode": { "type": "string", "description": "QR token printed on the box sticker label for delivery scan." },
+        "orderStatus": { "type": "string", "enum": ["PLACED", "CONFIRMED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED", "RETURN_REQUESTED", "RETURN_APPROVED", "RETURNED", "RETURN_REJECTED"], "description": "Current order fulfillment/return status." },
+        "labelPrinted": { "type": "boolean", "description": "True when seller/admin prints or marks the parcel box sticker ready." },
+        "printedBy": { "type": "string", "description": "Optional name/role of who printed the box sticker." },
+        "cancelReason": { "type": "string", "description": "Cancellation reason synced from order." },
+        "returnReason": { "type": "string", "description": "Return reason synced from order." },
+        "returnType": { "type": "string", "enum": ["Refund", "Replacement"], "description": "Return type synced from order." },
+        "adminNote": { "type": "string", "description": "Admin/Seller return decision note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["billNumber", "orderId", "buyerId", "buyerName", "buyerPhone", "shippingAddress", "sellerId", "sellerName", "items", "taxableAmount", "gstAmount", "shippingFee", "totalAmount", "deliveryQrCode", "orderStatus", "labelPrinted", "createdAt", "updatedAt"]
+    },
+    "MarketplaceSettings": {
+      "title": "MarketplaceSettings",
+      "description": "Admin-controlled marketplace configuration including seller, delivery, and payment policies.",
+      "type": "object",
+      "properties": {
+        "openSellerMode": { "type": "boolean", "description": "If true, any signed-in user can list products; if false, Admin approval is required." },
+        "openDeliveryMode": { "type": "boolean", "description": "If true, any signed-in user can accept and QR-complete deliveries; if false, Admin approval is required." },
+        "codEnabled": { "type": "boolean", "description": "Admin toggle enabling or disabling Cash on Delivery." },
+        "onlinePaymentEnabled": { "type": "boolean", "description": "Admin toggle enabling or disabling Online UPI Payment." },
+        "codExtraFee": { "type": "number", "description": "Optional Cash on Delivery handling charge." },
+        "codMinOrderAmount": { "type": "number", "description": "Minimum parcel value required for COD." },
+        "codMaxOrderAmount": { "type": "number", "description": "Maximum parcel value allowed for COD." },
+        "onlinePrepaidDiscountPercent": { "type": "integer", "description": "Discount percentage applied to Online UPI orders (0..50)." },
+        "merchantUpiId": { "type": "string", "description": "Admin Merchant UPI VPA e.g. nbshop@upi." },
+        "merchantUpiName": { "type": "string", "description": "Admin Merchant Payee Display Name." },
+        "onlinePaymentNote": { "type": "string", "description": "Optional instructions displayed during Online UPI checkout." },
+        "offerEnabled": { "type": "boolean", "description": "Master switch enabling or pausing custom storefront offers." },
+        "offerTitle": { "type": "string", "description": "Custom offer banner title shown to shoppers." },
+        "offerBadgeText": { "type": "string", "description": "Short offer pill label shown on product cards." },
+        "offerApplyMode": { "type": "string", "enum": ["ON_MRP", "EXTRA"], "description": "Whether offer % replaces MRP discount or applies extra off." },
+        "globalOfferPercent": { "type": "integer", "description": "Default storewide offer percentage (0..80)." },
+        "categoryOffers": { "type": "object", "description": "Optional map of category name to custom offer percentage." },
+        "productOffers": { "type": "object", "description": "Optional map of product ID to custom offer percentage." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": ["openSellerMode", "updatedAt"]
+    },
+    "HelplineTicket": {
+      "title": "HelplineTicket",
+      "description": "Customer-to-Admin support conversation thread with optional linked Order/Bill.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Customer UID." },
+        "userName": { "type": "string", "description": "Customer display name." },
+        "userEmail": { "type": "string", "description": "Customer email address." },
+        "userPhone": { "type": "string", "description": "Optional customer mobile number." },
+        "orderId": { "type": "string", "description": "Optional linked order ID." },
+        "billNumber": { "type": "string", "description": "Optional linked bill number." },
+        "subject": { "type": "string", "description": "Support topic or inquiry title." },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"], "description": "Ticket resolution status." },
+        "lastMessage": { "type": "string", "description": "Preview of latest message in the thread." },
+        "lastSenderRole": { "type": "string", "enum": ["USER", "ADMIN"], "description": "Role of sender of latest message." },
+        "unreadByAdmin": { "type": "boolean", "description": "True when customer sent a new message unread by Admin." },
+        "unreadByUser": { "type": "boolean", "description": "True when Admin replied unread by customer." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["userId", "userName", "userEmail", "subject", "status", "lastMessage", "lastSenderRole", "unreadByAdmin", "unreadByUser", "createdAt", "updatedAt"]
+    },
+    "HelplineMessage": {
+      "title": "HelplineMessage",
+      "description": "Individual chat message inside a helpline ticket thread.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "description": "Parent helpline ticket ID." },
+        "ticketOwnerId": { "type": "string", "description": "Denormalized customer UID of the parent ticket." },
+        "senderId": { "type": "string", "description": "Auth UID of sender." },
+        "senderName": { "type": "string", "description": "Display name of sender." },
+        "senderRole": { "type": "string", "enum": ["USER", "ADMIN"], "description": "Sender role." },
+        "message": { "type": "string", "description": "Message body." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["ticketId", "ticketOwnerId", "senderId", "senderName", "senderRole", "message", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified buyer 5-star product rating, written review, and received product photos.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "description": "Delivered Order document ID." },
+        "productId": { "type": "string", "description": "Reviewed product ID." },
+        "productTitle": { "type": "string", "description": "Reviewed product title snapshot." },
+        "sellerId": { "type": "string", "description": "Product seller UID." },
+        "buyerId": { "type": "string", "description": "Reviewer buyer UID." },
+        "buyerName": { "type": "string", "description": "Reviewer display name." },
+        "rating": { "type": "integer", "description": "Star rating from 1 to 5." },
+        "comment": { "type": "string", "description": "Written product review." },
+        "photos": { "type": "array", "description": "Up to 4 buyer-uploaded photos of how the product arrived." },
+        "verifiedPurchase": { "type": "boolean", "description": "Always true; verified against a delivered order." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["orderId", "productId", "productTitle", "sellerId", "buyerId", "buyerName", "rating", "comment", "verifiedPurchase", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/MarketplaceSettings" },
+      "description": "Global marketplace policy settings controlled by Admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles including role and admin-controlled seller approval status."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Optional additional admin markers."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly browsable active products managed by approved sellers and admins."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Private per-user shopping cart items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Marketplace orders readable by buyer, seller, or admin."
+    },
+    "/bills/{billId}": {
+      "schema": { "$ref": "#/entities/OrderBill" },
+      "description": "Automatically generated retail invoices & parcel shipping labels synced to Admin and Seller."
+    },
+    "/helpline_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/HelplineTicket" },
+      "description": "Customer helpline support tickets readable by ticket owner and Admin."
+    },
+    "/helpline_tickets/{ticketId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/HelplineMessage" },
+      "description": "Live two-way messages inside a customer helpline support ticket."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified buyer 5-star reviews and received product photos."
+    }
+  }
+}

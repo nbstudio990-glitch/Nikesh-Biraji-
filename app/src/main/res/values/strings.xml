@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">NB Shop</string>
+    <string name="admin_app_name">NB Admin</string>
+    <string name="delivery_app_name">NB Delivery</string>
+    <string name="sign_in_title">NB Shop</string>
+    <string name="sign_in_subtitle">Curated marketplace for shoppers, approved sellers, and store admins.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_account">Account</string>
+    <string name="seller_hub">Seller Hub</string>
+    <string name="admin_console">Admin Console</string>
+    <string name="search_products_hint">Search products, brands, or stores…</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="checkout">Place Order</string>
+</resources>

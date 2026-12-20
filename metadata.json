@@ -1,0 +1,6 @@
+{
+  "name": "NB Shop",
+  "description": "NB Shop multi-role marketplace app with Admin-approved Sellers, Delivery Partner QR verification, and public storefront.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
